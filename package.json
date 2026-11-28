@@ -1,0 +1,15 @@
+{
+  "name": "lanehughesroofing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-gallery": "node scripts/sync-gallery.mjs",
+    "build": "node scripts/build-site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5"
+  }
+}

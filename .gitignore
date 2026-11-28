@@ -1,4 +1,3 @@
-BingSiteAuth.xml
-googleb3098c4442b3180d.html
-node_modules
-.idea
+node_modules/
+_site/
+.cache/
