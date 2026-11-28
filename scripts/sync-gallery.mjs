@@ -23,7 +23,9 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const IMG_DIR = path.join(ROOT, "img/gallery");
 const MANIFEST = path.join(ROOT, "gallery/gallery.json");
 const INDEX = path.join(ROOT, "index.html");
-const WIDTHS = [480, 960];
+const WIDTHS = [480, 960, 1600]; // 1600 is for the enlarged (lightbox) view
+// Bump when the set of generated files changes, so existing photos are re-rendered once.
+const RENDER_VERSION = 2;
 const DEFAULT_ALT = "Roofing work by Lane Hughes";
 const START = "<!-- gallery:start -->";
 const END = "<!-- gallery:end -->";
@@ -156,7 +158,7 @@ async function render(photo) {
     }
   }
   const largest = widths.at(-1);
-  return { slug, widths, width: largest, height: Math.round((height * largest) / width), files };
+  return { v: RENDER_VERSION, slug, widths, width: largest, height: Math.round((height * largest) / width), files };
 }
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -164,9 +166,11 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g
 function galleryHtml(entries) {
   const sizes = "(min-width: 60em) 30vw, 46vw";
   const set = (e, ext) => e.widths.map((w) => `img/gallery/${e.slug}-${w}.${ext} ${w}w`).join(", ");
+  // Each photo links to its largest size, so it can be opened on its own without JavaScript;
+  // js/gallery.js turns these links into an enlarged view with previous/next.
   const items = entries.map((e) => {
     const big = e.widths.at(-1);
-    return `        <li><picture><source type="image/avif" srcset="${set(e, "avif")}" sizes="${sizes}"><img src="img/gallery/${e.slug}-${big}.webp" srcset="${set(e, "webp")}" sizes="${sizes}" width="${e.width}" height="${e.height}" alt="${esc(e.alt)}" loading="lazy" decoding="async"></picture></li>`;
+    return `        <li><a class="gallery__link" href="img/gallery/${e.slug}-${big}.webp"><picture><source type="image/avif" srcset="${set(e, "avif")}" sizes="${sizes}"><img src="img/gallery/${e.slug}-${big}.webp" srcset="${set(e, "webp")}" sizes="${sizes}" width="${e.width}" height="${e.height}" alt="${esc(e.alt)}" loading="lazy" decoding="async"></picture></a></li>`;
   });
   return `${START}\n      <ul class="gallery">\n${items.join("\n")}\n      </ul>\n      ${END}`;
 }
@@ -185,8 +189,8 @@ async function main() {
   let added = 0;
   for (const p of photos) {
     let e = byId.get(p.id);
-    if (!e || e.checksum !== p.checksum) {
-      console.log(`Adding ${p.id}${p.caption ? ` — "${p.caption}"` : ""}`);
+    if (!e || e.checksum !== p.checksum || e.v !== RENDER_VERSION) {
+      console.log(`${e ? "Updating" : "Adding"} ${p.id}${p.caption ? ` — "${p.caption}"` : ""}`);
       e = { id: p.id, checksum: p.checksum, ...(await render(p)) };
       added++;
     }

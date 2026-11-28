@@ -203,6 +203,56 @@ a:hover { color: var(--sign-green-deep); text-decoration-thickness: 0.14em; }
   .gallery li { margin-bottom: 1.25rem; }
 }
 
+.gallery__link { display: block; border-radius: 3px; cursor: zoom-in; }
+.gallery__link img { transition: filter 0.2s; }
+.gallery__link:hover img { filter: brightness(1.08); }
+
+/* Lightbox: enlarged gallery photo */
+html:has(.lightbox[open]) { overflow: hidden; }
+.lightbox {
+  width: 100vw; max-width: none; height: 100dvh; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: rgb(20 24 26 / 0.96);
+  color: var(--limewash);
+}
+.lightbox::backdrop { background: rgb(20 24 26 / 0.96); }
+.lightbox__figure {
+  display: grid; grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%; margin: 0;
+  padding: clamp(0.75rem, 3vw, 2rem) clamp(0.5rem, 6vw, 5rem) 1rem;
+}
+.lightbox__frame { display: grid; place-items: center; min-height: 0; }
+.lightbox__frame picture { display: contents; }
+.lightbox__frame img {
+  width: auto; height: auto; max-width: 100%;
+  max-height: calc(100dvh - 6rem); /* leave room for the padding and caption */
+  object-fit: contain; border-radius: 3px;
+  background: none;
+}
+.lightbox__caption { padding-top: 0.75rem; text-align: center; font-size: 1rem; color: var(--lead-pale); }
+.lightbox__count { white-space: nowrap; }
+.lightbox__count::before { content: "· "; }
+.lightbox__btn {
+  position: absolute;
+  display: grid; place-items: center;
+  width: 3rem; height: 3rem;
+  border: 0; border-radius: 50%;
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+  font: 400 2rem/1 var(--serif);
+  cursor: pointer;
+}
+.lightbox__btn:hover { background: rgb(0 0 0 / 0.75); }
+.lightbox__btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.lightbox__close { top: 0.75rem; right: 0.75rem; }
+.lightbox__prev, .lightbox__next { top: 50%; translate: 0 -50%; }
+.lightbox__prev { left: 0.5rem; }
+.lightbox__next { right: 0.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] { animation: lightbox-in 0.18s ease-out; }
+  @keyframes lightbox-in { from { opacity: 0; } }
+}
+
 /* Testimonials */
 .quote { margin: 0; }
 .quote blockquote { margin: 0; }

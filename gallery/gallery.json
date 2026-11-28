@@ -2,6 +2,7 @@
   {
     "id": "A5B67923-1C88-4C43-84FF-7B4CE49C259B",
     "checksum": "AT+VjPhPQMlqDCMUfBs7z3u67JZS",
+    "v": 2,
     "slug": "a5b679231c88",
     "widths": [
       480,
@@ -20,6 +21,7 @@
   {
     "id": "B73EABAB-9A32-48ED-9471-81AA0DB7BD8B",
     "checksum": "ASaQuSZa7WMphtDs1BQobV98F0Kz",
+    "v": 2,
     "slug": "b73eabab9a32",
     "widths": [
       480,
@@ -38,6 +40,7 @@
   {
     "id": "A9B39B5B-446E-44E4-AFD3-50C6A9280BBF",
     "checksum": "AbX2d+L3PSK2g5aTfnHtoPnRYr0k",
+    "v": 2,
     "slug": "a9b39b5b446e",
     "widths": [
       480,
@@ -56,6 +59,7 @@
   {
     "id": "1A802A61-FD30-4D54-8A8B-9ED958F23B98",
     "checksum": "AfvV/42yPK2RJ/EuPC4SnbHu3xUc",
+    "v": 2,
     "slug": "1a802a61fd30",
     "widths": [
       480,
@@ -74,6 +78,7 @@
   {
     "id": "C765A684-5647-4858-B8F7-F5ECD21F3644",
     "checksum": "ASjjEt20rJ3fiO5Ul5ZEWwiz3txs",
+    "v": 2,
     "slug": "c765a6845647",
     "widths": [
       480,
@@ -92,6 +97,7 @@
   {
     "id": "CF8CE78A-E244-4C00-8310-8B9478A5C246",
     "checksum": "AV2KBY7ythaBOzgfio2kLo5RFsN0",
+    "v": 2,
     "slug": "cf8ce78ae244",
     "widths": [
       480,
@@ -110,6 +116,7 @@
   {
     "id": "912CF4E8-2D03-456C-A0E7-E26E012F8A4B",
     "checksum": "ARa30iPriK6VIZyl7vv9M7U+6pZG",
+    "v": 2,
     "slug": "912cf4e82d03",
     "widths": [
       480,
@@ -128,6 +135,7 @@
   {
     "id": "7ED803BF-8A9F-4DC4-9E80-78A5AE7BF4E9",
     "checksum": "AcUFGTA6hmspQDjGcAYIXEXYE4Kw",
+    "v": 2,
     "slug": "7ed803bf8a9f",
     "widths": [
       480,
@@ -146,6 +154,7 @@
   {
     "id": "27AF7FC9-DD22-4376-BCA0-D0B814861533",
     "checksum": "AYlUs27sfQ9Sxgyw0xRk0yO0jfmu",
+    "v": 2,
     "slug": "27af7fc9dd22",
     "widths": [
       480,
@@ -164,6 +173,7 @@
   {
     "id": "4B40542F-73F2-4B16-8D3D-A098A3ECEF79",
     "checksum": "AQNU+0+VipxpQfBO1bx0oO0HpqbR",
+    "v": 2,
     "slug": "4b40542f73f2",
     "widths": [
       480,
@@ -182,18 +192,22 @@
   {
     "id": "5ED6436F-5064-4F05-A5D0-51222559A11C",
     "checksum": "Af+kcq90i+x3iLh5ppYjlsDASopw",
+    "v": 2,
     "slug": "5ed6436f5064",
     "widths": [
       480,
-      960
+      960,
+      1199
     ],
-    "width": 960,
-    "height": 1050,
+    "width": 1199,
+    "height": 1312,
     "files": [
       "5ed6436f5064-480.avif",
       "5ed6436f5064-480.webp",
       "5ed6436f5064-960.avif",
-      "5ed6436f5064-960.webp"
+      "5ed6436f5064-960.webp",
+      "5ed6436f5064-1199.avif",
+      "5ed6436f5064-1199.webp"
     ],
     "alt": "Roofing work by Lane Hughes"
   }
