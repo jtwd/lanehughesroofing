@@ -4,7 +4,7 @@
 //
 // - Photos added to the album are downloaded once and turned into AVIF/WebP sizes in img/gallery/.
 // - Photos removed from the album have their files deleted.
-// - A photo's caption (set in the Photos app) becomes its alt text.
+// - A photo's caption (typed when posting it to the shared album) becomes its alt text.
 // - Only photos added by the album owner or invited members who accepted are published.
 // - The gallery markup in index.html between the gallery:start/end markers is regenerated.
 // - gallery/gallery.json records what is published, so unchanged photos are never re-downloaded.
@@ -64,7 +64,8 @@ async function fetchAlbum(albumId) {
 
   const { token, databasePartition } = r.anonymousPublicAccess;
   const qs = new URLSearchParams({ remapEnums: "true", publicAccessAuthToken: token });
-  const url = `${databasePartition}/database/1/com.apple.photos.cloud/production/shared/records/query?${qs}`;
+  const base = `${databasePartition}/database/1/com.apple.photos.cloud/production/shared/records`;
+  const url = `${base}/query?${qs}`;
 
   const records = [];
   let continuationMarker;
@@ -99,13 +100,37 @@ async function fetchAlbum(albumId) {
     }
     photos.push({
       id: asset.recordName,
+      batch: asset.fields.assetBatchId?.value,
       added: asset.fields.addedDate?.value ?? asset.fields.assetDate?.value ?? 0,
       caption: decodeCaption(asset.fields),
       ...source,
     });
   }
+
+  // In shared albums, the caption typed when posting is stored on a separate "post" record, whose
+  // name is the photo's assetBatchId. Photos posted together share one post, and so one caption.
+  const captions = await fetchPostCaptions(`${base}/lookup?${qs}`, r.zoneID, photos.map((p) => p.batch));
+  for (const p of photos) p.caption = captions.get(p.batch) || p.caption;
   // Newest additions first.
   return photos.sort((a, b) => b.added - a.added);
+}
+
+async function fetchPostCaptions(url, zoneID, batchIds) {
+  const ids = [...new Set(batchIds.filter(Boolean))];
+  const captions = new Map();
+  try {
+    for (let i = 0; i < ids.length; i += 200) {
+      const res = await postJson(url, { records: ids.slice(i, i + 200).map((recordName) => ({ recordName })), zoneID });
+      for (const rec of res.records ?? []) {
+        const caption = rec.recordType === "CPLPost" ? rec.fields?.caption?.value?.trim() : "";
+        if (caption) captions.set(rec.recordName, caption);
+      }
+    }
+  } catch (err) {
+    // Captions are nice to have: keep syncing photos (with their previous alt text) if this fails.
+    console.warn(`Couldn't read captions: ${err.message}`);
+  }
+  return captions;
 }
 
 // Prefer the edited render (so crops and edits in Photos carry through), then a full-size JPEG,
