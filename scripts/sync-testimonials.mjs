@@ -2,7 +2,7 @@
 //
 // Usage: SHEET_CSV_URL="https://docs.google.com/spreadsheets/d/e/<id>/pub?output=csv" node scripts/sync-testimonials.mjs
 //
-// Sheet columns (matched by header name, any order, case-insensitive):
+// Sheet columns (matched by header name, any order, case-insensitive, notes in brackets ignored):
 //   Name         who said it (required)
 //   Testimonial  the text; line breaks become separate paragraphs (required)
 //   Headline     the large pull quote, used for the hero testimonial
@@ -50,7 +50,9 @@ const paragraphs = (text) => text.split(/\r?\n/).map((p) => p.trim()).filter(Boo
 export function readTestimonials(csvText) {
   const [header, ...rows] = parseCsv(csvText);
   if (!header) throw new Error("Sheet is empty");
-  const col = Object.fromEntries(header.map((h, i) => [h.trim().toLowerCase(), i]));
+  // Ignore notes in brackets, so "Hero (1 only)" still counts as the Hero column.
+  const key = (h) => h.replace(/\(.*?\)/g, "").trim().toLowerCase();
+  const col = Object.fromEntries(header.map((h, i) => [key(h), i]));
   for (const required of ["name", "testimonial", "show"]) {
     if (!(required in col)) throw new Error(`Sheet is missing a "${required}" column (found: ${header.join(", ")})`);
   }
