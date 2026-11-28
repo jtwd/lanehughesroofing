@@ -68,7 +68,7 @@
       <div class="hero__text">
         <h1>Traditional roofing and leadwork specialist</h1>
         <p class="lede">No rush, quality over quantity. From a lead roof and flashings to slating and stone tiling, every job is done with craftsmanship and pride.</p>
-        <p class="hero__quote">For a no-obligation quote, call or email Lane.</p>
+        <p class="hero__quote">For a no-obligation quote, call or email Lane, or <a href="#contact">send him a message</a>.</p>
         <ul class="actions">
           <li><a class="btn" href="tel:01380609380">Call 01380 609380</a></li>
           <li><a class="btn btn--quiet" href="mailto:lanehughesroofing@icloud.com">Email Lane</a></li>
@@ -227,18 +227,66 @@
 
   <section class="contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap contact__inner">
-      <div class="contact__sign" aria-hidden="true">
-        <img class="contact__panel" src="img/panel-lead.png" alt="" width="115" height="310" loading="lazy" decoding="async">
-        <img src="img/logo-white.png" alt="" width="308" height="215" loading="lazy" decoding="async">
-      </div>
-      <div>
-        <h2 id="contact-h">Get your no-obligation quote</h2>
-        <p>Based in Devizes and working across Wiltshire.</p>
+      <div class="contact__intro">
+        <div class="contact__sign" aria-hidden="true">
+          <img class="contact__panel" src="img/panel-lead.png" alt="" width="115" height="310" loading="lazy" decoding="async">
+          <img src="img/logo-white.png" alt="" width="308" height="215" loading="lazy" decoding="async">
+        </div>
+        <h2 id="contact-h">Get your no‑obligation quote</h2>
+        <p>Based in Devizes and working across Wiltshire. Send Lane a few details about the job, or call or email him directly.</p>
         <dl class="contact__list">
           <div><dt>Call</dt><dd><a href="tel:01380609380">01380 609380</a></dd></div>
           <div><dt>Email</dt><dd><a href="mailto:lanehughesroofing@icloud.com">lanehughesroofing@icloud.com</a></dd></div>
         </dl>
       </div>
+
+      <!-- Submissions are emailed to Lane by Formspree. Replace FORMSPREE_ID with the form's ID. -->
+      <form class="enquiry" action="https://formspree.io/f/FORMSPREE_ID" method="POST" aria-labelledby="enquiry-h">
+        <h3 id="enquiry-h">Send Lane a message</h3>
+        <input type="hidden" name="_subject" value="New roofing enquiry from the website">
+        <div class="enquiry__trap" aria-hidden="true">
+          <label for="f-gotcha">Leave this empty</label>
+          <input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <div class="field">
+          <label for="f-email">Email <span class="field__opt">(optional)</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="f-location">Town or postcode</label>
+          <input id="f-location" name="location" type="text" autocomplete="postal-code" required>
+        </div>
+        <div class="field field--wide">
+          <label for="f-job">Type of job</label>
+          <select id="f-job" name="job" required>
+            <option value="">Choose one</option>
+            <option>Lead work</option>
+            <option>Slating</option>
+            <option>Tiling</option>
+            <option>Flat roof</option>
+            <option>Chimney</option>
+            <option>Repair</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field field--wide">
+          <label for="f-message">Tell Lane about the job</label>
+          <textarea id="f-message" name="message" rows="5" required></textarea>
+        </div>
+
+        <p class="enquiry__privacy">Your details are only used to reply to your enquiry.</p>
+        <button class="btn enquiry__send" type="submit">Send enquiry</button>
+        <p class="enquiry__status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 
@@ -251,6 +299,8 @@
   </div>
   <a class="callbar" href="tel:01380609380">Call Lane on 01380 609380</a>
 </footer>
+
+<script src="js/enquiry.js" defer></script>
 
 </body>
 </html>

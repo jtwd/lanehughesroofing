@@ -4,7 +4,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(ROOT, "_site");
-const PUBLIC = ["index.html", "css", "fonts", "img", "favicon.ico", "robots.txt", "sitemap.xml"];
+const PUBLIC = ["index.html", "css", "fonts", "img", "js", "favicon.ico", "robots.txt", "sitemap.xml"];
 
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT);

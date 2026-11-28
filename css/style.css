@@ -249,21 +249,67 @@ a:hover { color: var(--sign-green-deep); text-decoration-thickness: 0.14em; }
 
 /* Contact */
 .contact { background: var(--lead); color: var(--limewash); padding-block: var(--section); }
-.contact__inner { display: grid; gap: 2.5rem; }
-.contact__sign { display: flex; align-items: center; gap: 1.25rem; }
+.contact__inner { display: grid; gap: 3rem; align-items: start; }
+.contact__sign { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 2rem; }
 .contact__sign img { width: 11rem; }
 .contact__sign .contact__panel { width: 3.75rem; }
 .contact h2 { color: #fff; }
-.contact p { margin-top: 0.75rem; color: var(--lead-pale); }
+.contact__intro p { margin-top: 0.75rem; max-width: 30rem; color: var(--lead-pale); }
 .contact__list { margin: 1.75rem 0 0; display: grid; gap: 1.1rem; }
 .contact__list dt { color: var(--lead-pale); font-size: 1rem; }
-.contact__list dd { margin: 0; font-size: clamp(1.3rem, 1rem + 1.6vw, 2rem); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
-.contact a { color: #fff; }
-.contact a:hover { color: var(--lead-pale); }
-@media (min-width: 48em) {
-  .contact__inner { grid-template-columns: auto minmax(0, 1fr); gap: 5rem; align-items: center; }
+.contact__list dd { margin: 0; font-size: clamp(1.3rem, 1rem + 1.2vw, 1.75rem); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.contact__intro a { color: #fff; }
+.contact__intro a:hover { color: var(--lead-pale); }
+@media (min-width: 60em) {
+  .contact__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5rem; }
   .contact__sign img { width: 14rem; }
   .contact__sign .contact__panel { width: 5rem; }
+}
+
+/* Enquiry form: a light card on the dark contact band */
+.enquiry {
+  --error: #a3241b;
+  display: grid; gap: 1.1rem 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: 3px;
+  background: var(--limewash);
+  color: var(--lead);
+}
+.enquiry :focus-visible { outline-color: var(--sign-green); }
+.enquiry h3 { margin-bottom: 0.25rem; }
+.enquiry a { color: var(--sign-green); }
+.enquiry__trap { position: absolute; left: -100vw; width: 1px; height: 1px; overflow: hidden; }
+
+.field { display: grid; gap: 0.35rem; }
+.field label { font-size: 1rem; font-weight: 600; }
+.field__opt { color: var(--lead-mid); font-weight: 400; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 0.6em 0.75em;
+  border: 1px solid var(--lead-mid);
+  border-radius: 3px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 1.0625rem; /* at least 16px so iOS doesn't zoom on focus */
+  line-height: 1.4;
+}
+.field textarea { resize: vertical; min-height: 8rem; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline-offset: 1px; border-color: var(--sign-green); }
+.field :user-invalid { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+
+.enquiry__privacy { margin: 0; color: var(--lead-mid); font-size: 0.95rem; }
+.enquiry__send { justify-self: start; font: inherit; font-weight: 600; cursor: pointer; }
+.enquiry__send:disabled { opacity: 0.7; cursor: progress; }
+.enquiry__status:empty { display: none; }
+.enquiry__status { margin: 0; }
+.enquiry__status--error { color: var(--error); font-weight: 600; }
+.enquiry--sent p { margin: 0; }
+.enquiry--sent:focus { outline: none; }
+
+@media (min-width: 40em) {
+  .enquiry { grid-template-columns: 1fr 1fr; }
+  .enquiry > :not(.field), .field--wide { grid-column: 1 / -1; }
 }
 
 /* Footer */
