@@ -39,17 +39,24 @@ jobs:
           ALBUM_URL: ${{ secrets.ALBUM_URL }}
         run: npm run sync-gallery
 
-      - name: Commit gallery changes
-        if: steps.sync.outcome == 'success'
+      - name: Sync testimonials from Google Sheet
+        id: testimonials
+        continue-on-error: true   # if the sheet can't be read, keep the current testimonials
+        env:
+          SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
+        run: npm run sync-testimonials
+
+      - name: Commit content changes
         run: |
-          if [ -n "$(git status --porcelain)" ]; then
+          git add index.html
+          if [ "${{ steps.sync.outcome }}" = "success" ]; then git add -A img/gallery gallery; fi
+          if git diff --cached --quiet; then
+            echo "Content unchanged"
+          else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A index.html img/gallery gallery
-            git commit -m "Update gallery from iCloud album"
+            git commit -m "Update gallery and testimonials from Lane's album and sheet"
             git push
-          else
-            echo "Gallery unchanged"
           fi
 
       - run: npm run build
@@ -62,7 +69,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: Flag sync failure
-        if: steps.sync.outcome == 'failure'
+        if: steps.sync.outcome == 'failure' || steps.testimonials.outcome == 'failure'
         run: |
-          echo "::error::Gallery sync failed; the site was deployed with the existing gallery. Check the sync step log."
+          echo "::error::A content sync failed (gallery: ${{ steps.sync.outcome }}, testimonials: ${{ steps.testimonials.outcome }}). The site was deployed with the existing content. Check the step logs."
           exit 1

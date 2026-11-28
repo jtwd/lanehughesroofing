@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "sync-gallery": "node scripts/sync-gallery.mjs",
-    "build": "node scripts/build-site.mjs"
+    "build": "node scripts/build-site.mjs",
+    "sync-testimonials": "node scripts/sync-testimonials.mjs"
   },
   "engines": {
     "node": ">=20"
