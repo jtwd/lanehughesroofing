@@ -401,6 +401,19 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .enquiry > :not(.field), .field--wide { grid-column: 1 / -1; }
 }
 
+/* Plain text pages: privacy notice and 404 */
+.page { padding-block: clamp(1.5rem, 4vw, 3rem) var(--section); }
+.page h1 { font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem); }
+.page h2 { margin-top: 2.5rem; font-size: 1.6rem; }
+.page__text { max-width: 40rem; }
+.page__text h1 + p { margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.5; }
+.page__text h2 + * { margin-top: 0.6rem; }
+.page__text ul:not(.actions) { margin-bottom: 1em; padding-left: 1.25rem; list-style: disc; }
+.page__text ul:not(.actions) li + li { margin-top: 0.4rem; }
+.page__text .actions { margin-top: 1.75rem; }
+.choice .btn { font: inherit; font-weight: 600; line-height: 1.2; white-space: normal; cursor: pointer; }
+.choice p { margin-top: 0.75rem; }
+
 /* Footer */
 .footer { background: var(--lead); color: var(--lead-pale); border-top: 1px solid var(--lead-mid); font-size: 1rem; }
 .footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; padding-block: 1.25rem; }
