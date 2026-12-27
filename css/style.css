@@ -30,7 +30,6 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-bottom: 5rem;
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -58,6 +57,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 a { color: var(--sign-green); text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
 a:hover { color: var(--sign-green-deep); text-decoration-thickness: 0.14em; }
+/* Vollkorn's default figures are old-style, where a 1 looks like a small capital I */
+a[href^="tel:"], input[type="tel"] { font-variant-numeric: lining-nums; }
 
 :focus-visible { outline: 3px solid var(--sign-green); outline-offset: 3px; border-radius: 2px; }
 
@@ -100,7 +101,7 @@ a:hover { color: var(--sign-green-deep); text-decoration-thickness: 0.14em; }
 }
 .brand { display: block; flex: none; }
 .brand img { width: 6.75rem; }
-.masthead__call { display: none; }
+.masthead__call, .nav__quote { display: none; }
 .nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 1.25rem; font-size: 1rem; }
 .nav a { display: inline-block; padding-block: 0.6rem; color: var(--lead); font-weight: 500; text-decoration: none; }
 .nav a:hover { color: var(--sign-green-deep); text-decoration: underline; }
@@ -110,6 +111,9 @@ a:hover { color: var(--sign-green-deep); text-decoration-thickness: 0.14em; }
   .masthead__call { display: inline-block; }
   .nav { margin-left: auto; }
   .nav ul { gap: 2rem; font-size: inherit; }
+}
+@media (min-width: 60em) {
+  .nav__quote { display: block; }
 }
 
 /* Hero */
@@ -195,12 +199,20 @@ a:hover { color: var(--sign-green-deep); text-decoration-thickness: 0.14em; }
 }
 
 /* Gallery */
-.gallery { margin-top: 2.25rem; columns: 2; column-gap: 0.75rem; }
-.gallery li { margin-bottom: 0.75rem; break-inside: avoid; }
-.gallery img { width: 100%; border-radius: 3px; background: var(--lead-pale); }
+/* Lane adds and removes photos himself, so the last row has to come out full for any number of them.
+   Phones: two across, and an odd photo out is shown full width at the top.
+   Desktop: three across, with the first two or four photos shown two across when they don't divide by three. */
+.gallery { margin-top: 2.25rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 15%; border-radius: 3px; background: var(--lead-pale); } /* tall photos keep their top, e.g. a chimney pot */
+.gallery__quote { margin-top: 2.25rem; }
+@media (max-width: 59.99em) {
+  .gallery li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+}
 @media (min-width: 60em) {
-  .gallery { columns: 3; column-gap: 1.25rem; }
-  .gallery li { margin-bottom: 1.25rem; }
+  .gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
+  .gallery li { grid-column: span 2; }
+  .gallery:has(> :last-child:nth-child(3n + 2)) > :nth-child(-n + 2),
+  .gallery:has(> :last-child:nth-child(3n + 1)) > :nth-child(-n + 4) { grid-column: span 3; }
 }
 
 .gallery__link { display: block; border-radius: 3px; cursor: zoom-in; }
@@ -364,29 +376,10 @@ html:has(.lightbox[open]) { overflow: hidden; }
 
 /* Footer */
 .footer { background: var(--lead); color: var(--lead-pale); border-top: 1px solid var(--lead-mid); font-size: 1rem; }
-.footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; padding-block: 1.25rem 5.5rem; }
+.footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; padding-block: 1.25rem; }
 .footer p { margin: 0; }
 .footer p a { display: inline-block; padding-block: 0.25rem; color: #fff; }
 
-/* Call bar: phones only */
-.callbar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
-  padding: 0.85rem 1rem calc(0.85rem + env(safe-area-inset-bottom));
-  background: var(--sign-green);
-  color: #fff;
-  font-weight: 600;
-  text-align: center;
-  text-decoration: none;
-  box-shadow: 0 -1px 0 rgb(255 255 255 / 0.25);
-}
-.callbar:hover { background: var(--sign-green-deep); color: #fff; }
-.callbar:focus-visible { outline-color: #fff; outline-offset: -5px; }
-@media (min-width: 48em) {
-  .callbar { display: none; }
-  .footer__inner { padding-bottom: 1.25rem; }
-  html { scroll-padding-bottom: 0; }
-}
-
 @media print {
-  .callbar, .nav, .masthead__call { display: none; }
+  .nav, .masthead__call, .gallery__quote { display: none; }
 }

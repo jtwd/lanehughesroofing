@@ -11,7 +11,8 @@ This repo is **public**. Never commit the album link, the sheet URL, email addre
 - `js/gallery.js`: the enlarged view (lightbox). It's a native `<dialog>` with prev/next buttons, arrow keys, swipe and Escape. It clones the thumbnail's `<picture>` with `sizes="100vw"`. Without JS, each thumbnail is a plain link to its largest image.
 - No framework. `npm` is only used for `sharp`, which the gallery sync uses.
 - Layout: content width `--wrap: 86.25rem` (1380px). The hero image bleeds to the edge above 1380px and stops growing at `--hero-cap: 105rem` (1680px).
-- `.footer p a` is scoped on purpose. A broader `.footer a` rule overrode the mobile call bar's styles and made it show on desktop.
+- There's no sticky call bar on phones. James had it removed because it got in the way. The routes to a quote are the hero buttons, the button under the gallery and, from 60em up, the nav link.
+- Gallery grid: photos are cropped to 4:3 in CSS, and the full photo shows in the lightbox. The `:has()` rules in `css/style.css` widen the first few photos so the last row is always full, however many photos Lane has in the album.
 
 ## Hosting and deploy
 
@@ -55,6 +56,7 @@ This repo is **public**. Never commit the album link, the sheet URL, email addre
   3. `.../shared/records/lookup` for the **`CPLPost`** records. Each one is named after the photo's `assetBatchId`. **Captions are stored on the post, not on the photo.**
 - **Contributor filter:** the album's public link allows anyone to add photos. Only photos added by the owner or an invited member with ACCEPTED status are published. Never remove this filter.
 - **Image source:** sharp can't decode HEIC, so the script picks the JPEG render (edited first, then full-res), then the original, then the medium-res render.
+- **Padding:** some album photos were saved with plain bars down the sides. `scripts/trim-bars.mjs` cuts off matching bars and leaves other photos alone.
 - **Output:**
   - `img/gallery/<slug>-{480,960,1600}.{avif,webp}`;
   - the manifest `gallery/gallery.json`;
