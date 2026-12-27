@@ -2,7 +2,7 @@
   {
     "id": "841F97A2-6451-4587-820D-F7E037F00E35",
     "checksum": "AQNU+0+VipxpQfBO1bx0oO0HpqbR",
-    "v": 2,
+    "v": 3,
     "slug": "841f97a26451",
     "widths": [
       480,
@@ -21,7 +21,7 @@
   {
     "id": "A36D9A85-4E49-4CB9-800E-A2E54B1B0480",
     "checksum": "AYlUs27sfQ9Sxgyw0xRk0yO0jfmu",
-    "v": 2,
+    "v": 3,
     "slug": "a36d9a854e49",
     "widths": [
       480,
@@ -40,7 +40,7 @@
   {
     "id": "28310CC3-F83C-4AB2-B52D-3E5B0BC68C56",
     "checksum": "AcUFGTA6hmspQDjGcAYIXEXYE4Kw",
-    "v": 2,
+    "v": 3,
     "slug": "28310cc3f83c",
     "widths": [
       480,
@@ -59,7 +59,7 @@
   {
     "id": "2A885289-E0EE-4473-90CB-11439C6A4F73",
     "checksum": "ARa30iPriK6VIZyl7vv9M7U+6pZG",
-    "v": 2,
+    "v": 3,
     "slug": "2a885289e0ee",
     "widths": [
       428
@@ -75,7 +75,7 @@
   {
     "id": "C223980B-2952-4825-960B-841B4BDB37F7",
     "checksum": "AV2KBY7ythaBOzgfio2kLo5RFsN0",
-    "v": 2,
+    "v": 3,
     "slug": "c223980b2952",
     "widths": [
       480,
@@ -94,7 +94,7 @@
   {
     "id": "3E4D9B86-C13B-4756-8928-621A77AAA3B8",
     "checksum": "ASjjEt20rJ3fiO5Ul5ZEWwiz3txs",
-    "v": 2,
+    "v": 3,
     "slug": "3e4d9b86c13b",
     "widths": [
       480,
@@ -113,23 +113,23 @@
   {
     "id": "4A9FBE24-A27A-472B-91DC-A752678BC585",
     "checksum": "AfvV/42yPK2RJ/EuPC4SnbHu3xUc",
-    "v": 2,
+    "v": 3,
     "slug": "4a9fbe24a27a",
     "widths": [
-      429
+      431
     ],
-    "width": 429,
+    "width": 431,
     "height": 720,
     "files": [
-      "4a9fbe24a27a-429.avif",
-      "4a9fbe24a27a-429.webp"
+      "4a9fbe24a27a-431.avif",
+      "4a9fbe24a27a-431.webp"
     ],
     "alt": "Chimney restoration"
   },
   {
     "id": "20043E51-C198-40CC-ACFE-8AAF15236FF5",
     "checksum": "AbX2d+L3PSK2g5aTfnHtoPnRYr0k",
-    "v": 2,
+    "v": 3,
     "slug": "20043e51c198",
     "widths": [
       480,
@@ -148,7 +148,7 @@
   {
     "id": "F51AADC6-405D-4533-8528-C23B1D0118D4",
     "checksum": "ASaQuSZa7WMphtDs1BQobV98F0Kz",
-    "v": 2,
+    "v": 3,
     "slug": "f51aadc6405d",
     "widths": [
       480,
@@ -167,7 +167,7 @@
   {
     "id": "65A107DC-A242-4EE3-8A43-868FC3E4D920",
     "checksum": "AT+VjPhPQMlqDCMUfBs7z3u67JZS",
-    "v": 2,
+    "v": 3,
     "slug": "65a107dca242",
     "widths": [
       480,
