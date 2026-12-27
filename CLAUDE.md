@@ -7,6 +7,7 @@ This repo is **public**. Never commit the album link, the sheet URL, email addre
 ## Stack
 
 - `index.html`: the whole site, plus `css/style.css`, a self-hosted Vollkorn font, and AVIF/WebP images with srcset.
+- `privacy/index.html` and `404.html`: plain text pages with their own copy of the header and footer, so change those in all three files. They use root-relative links (`/css/…`) because GitHub Pages serves `404.html` at any path. Update the privacy notice whenever the form, its provider, the hosting or any tracking changes.
 - `js/enquiry.js`: sends the contact form to Formspree with fetch and shows a thank-you message, or the phone number if sending fails.
 - `js/gallery.js`: the enlarged view (lightbox). It's a native `<dialog>` with prev/next buttons, arrow keys, swipe and Escape. It clones the thumbnail's `<picture>` with `sizes="100vw"`. Without JS, each thumbnail is a plain link to its largest image.
 - `js/testimonials.js`: turns the testimonials below the featured one into a carousel, one at a time (native scroll snapping plus prev/next buttons, no autoplay). It works on the markup the sheet sync generates. Without JS, they're all listed.
