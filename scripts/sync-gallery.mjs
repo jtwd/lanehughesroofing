@@ -18,6 +18,7 @@
 import { readFile, writeFile, mkdir, rm, readdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { trimBars } from "./trim-bars.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const IMG_DIR = path.join(ROOT, "img/gallery");
@@ -25,7 +26,7 @@ const MANIFEST = path.join(ROOT, "gallery/gallery.json");
 const INDEX = path.join(ROOT, "index.html");
 const WIDTHS = [480, 960, 1600]; // 1600 is for the enlarged (lightbox) view
 // Bump when the set of generated files changes, so existing photos are re-rendered once.
-const RENDER_VERSION = 2;
+const RENDER_VERSION = 3;
 const DEFAULT_ALT = "Roofing work by Lane Hughes";
 const START = "<!-- gallery:start -->";
 const END = "<!-- gallery:end -->";
@@ -168,8 +169,9 @@ function decodeCaption(fields) {
 async function render(photo) {
   const res = await fetch(photo.downloadURL);
   if (!res.ok) throw new Error(`Download failed for ${photo.id}: ${res.status}`);
-  const input = sharp(Buffer.from(await res.arrayBuffer())).rotate(); // apply EXIF orientation
-  const { width, height } = await input.clone().toBuffer({ resolveWithObject: true }).then((r) => r.info);
+  const upright = await sharp(Buffer.from(await res.arrayBuffer())).rotate().toBuffer(); // apply EXIF orientation
+  const input = sharp(await trimBars(upright));
+  const { width, height } = await input.metadata();
 
   const slug = photo.id.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12);
   const widths = [...new Set(WIDTHS.map((w) => Math.min(w, width)))];
@@ -189,7 +191,7 @@ async function render(photo) {
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 function galleryHtml(entries) {
-  const sizes = "(min-width: 60em) 30vw, 46vw";
+  const sizes = "46vw"; // the widest a tile gets on desktop, and its usual width on phones
   const set = (e, ext) => e.widths.map((w) => `img/gallery/${e.slug}-${w}.${ext} ${w}w`).join(", ");
   // Each photo links to its largest size, so it can be opened on its own without JavaScript;
   // js/gallery.js turns these links into an enlarged view with previous/next.
@@ -216,7 +218,7 @@ async function main() {
     let e = byId.get(p.id);
     if (!e || e.checksum !== p.checksum || e.v !== RENDER_VERSION) {
       console.log(`${e ? "Updating" : "Adding"} ${p.id}${p.caption ? ` — "${p.caption}"` : ""}`);
-      e = { id: p.id, checksum: p.checksum, ...(await render(p)) };
+      e = { id: p.id, checksum: p.checksum, ...(await render(p)), alt: e?.alt }; // keep the old alt text in case there's no caption
       added++;
     }
     e.alt = p.caption || e.alt || DEFAULT_ALT;
