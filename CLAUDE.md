@@ -11,6 +11,7 @@ This repo is **public**. Never commit the album link, the sheet URL, email addre
 - `js/enquiry.js`: sends the contact form to Formspree with fetch and shows a thank-you message, or the phone number if sending fails.
 - `js/gallery.js`: the enlarged view (lightbox). It's a native `<dialog>` with prev/next buttons, arrow keys, swipe and Escape. It clones the thumbnail's `<picture>` with `sizes="100vw"`. Without JS, each thumbnail is a plain link to its largest image.
 - `js/testimonials.js`: turns the testimonials below the featured one into a carousel, one at a time (native scroll snapping plus prev/next buttons, no autoplay). It works on the markup the sheet sync generates. Without JS, they're all listed.
+- `js/analytics.js`: loads Cloudflare Web Analytics on all three pages, unless the visitor has opted out or their browser sends Global Privacy Control. It also adds the opt-out button to the privacy notice. The site is set up by hand in the Cloudflare dashboard, because the DNS isn't proxied. Cloudflare can't count clicks or form sends; Formspree shows enquiry numbers.
 - No framework. `npm` is only used for `sharp`, which the gallery sync uses.
 - Layout: content width `--wrap: 86.25rem` (1380px). The hero image bleeds to the edge above 1380px and stops growing at `--hero-cap: 105rem` (1680px).
 - There's no sticky call bar on phones. James had it removed because it got in the way. The routes to a quote are the hero buttons, the button under the gallery and, from 60em up, the nav link.

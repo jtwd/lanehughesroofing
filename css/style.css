@@ -411,6 +411,8 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .page__text ul:not(.actions) { margin-bottom: 1em; padding-left: 1.25rem; list-style: disc; }
 .page__text ul:not(.actions) li + li { margin-top: 0.4rem; }
 .page__text .actions { margin-top: 1.75rem; }
+.choice .btn { font: inherit; font-weight: 600; line-height: 1.2; white-space: normal; cursor: pointer; }
+.choice p { margin-top: 0.75rem; }
 
 /* Footer */
 .footer { background: var(--lead); color: var(--lead-pale); border-top: 1px solid var(--lead-mid); font-size: 1rem; }
