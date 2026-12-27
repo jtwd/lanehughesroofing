@@ -287,7 +287,34 @@ html:has(.lightbox[open]) { overflow: hidden; }
 @media (min-width: 48em) {
   .quotes { columns: 2; column-gap: 4rem; }
 }
+/* js/testimonials.js wraps the list in .carousel to show one at a time; without it they're all listed */
+.carousel { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--lead-pale); }
+.carousel__controls { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+.carousel__btn {
+  display: grid; place-items: center;
+  width: 3rem; height: 3rem; padding: 0;
+  border: 2px solid var(--sign-green); border-radius: 50%;
+  background: transparent;
+  color: var(--sign-green);
+  font: 400 2rem/1 var(--serif);
+  cursor: pointer;
+}
+.carousel__btn:hover { background: var(--sign-green-deep); border-color: var(--sign-green-deep); color: #fff; }
+.carousel__count { margin-left: 0.25rem; color: var(--lead-mid); font-size: 1rem; font-variant-numeric: lining-nums; }
+@media screen {
+  .carousel .quotes {
+    display: flex; gap: 2rem; columns: auto;
+    max-width: 46rem; margin: 0; padding: 0; border: 0;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .carousel .quotes::-webkit-scrollbar { display: none; }
+  .carousel .quote { flex: 0 0 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+}
 @media (min-width: 60em) {
+  /* Same columns as the featured testimonial, so the quotes line up */
+  .carousel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4rem; align-items: start; }
   .quote--lead {
     display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4rem;
     max-width: none; margin-top: 2.5rem;
@@ -381,5 +408,5 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .footer p a { display: inline-block; padding-block: 0.25rem; color: #fff; }
 
 @media print {
-  .nav, .masthead__call, .gallery__quote { display: none; }
+  .nav, .masthead__call, .gallery__quote, .carousel__controls { display: none; }
 }
